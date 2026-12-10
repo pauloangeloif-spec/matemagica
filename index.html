@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Matemágica</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand bg-body sticky-top border-bottom">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#inicio">✨ Matemágica</a>
+                <div class="d-flex gap-2">
+                    <button id="theme" class="btn btn-outline-secondary" aria-label="Alternar tema">◐</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#account">Minha conta</button>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-4" id="inicio">
+            <header class="hero p-4 p-md-5 mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="fw-bold">SUA AVENTURA COMEÇA AQUI</p>
+                        <h1 class="display-4 fw-bold">Matemática é magia!</h1>
+                        <p>Aprenda no seu ritmo, descubra novos desafios e colecione estrelas.</p>
+                        <a href="#mundos" class="btn btn-light btn-lg">Começar a jogar</a>
+                    </div>
+                    <div class="col-md-4 text-center mascot" aria-hidden="true">
+                        🦊
+                    </div>
+                </div>
+            </header>
+            <section class="mb-4" aria-label="Progresso">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="panel p-3">
+                            ⭐ Pontos
+                            <strong id="xp" class="d-block fs-2">0</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="panel p-3">
+                            🏆 Acertos
+                            <strong id="wins" class="d-block fs-2">0</strong>
+                        </div>
+                    </div>
+                </div>
+                <p id="achievement" class="mt-2" aria-live="polite"></p>
+            </section>
+            <section id="mundos">
+                <h2>Escolha seu mundo</h2>
+                <div id="worlds" class="row g-3 mb-4">
+                </div>
+            </section>
+            <section id="game" class="panel p-4 mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h2 id="gameTitle">Adição</h2>
+                    <label>
+                        Nível
+                        <select id="level" class="form-select">
+                            <option value="1">Fácil</option>
+                            <option value="2">Médio</option>
+                            <option value="3">Difícil</option>
+                        </select>
+                    </label>
+                </div>
+                <p id="lesson"></p>
+                <div class="text-center">
+                    <p id="visual" class="fs-3"></p>
+                    <h3 id="question" class="display-4 fw-bold"></h3>
+                </div>
+                <div id="answers" class="row g-2 my-3">
+                </div>
+                <p id="feedback" role="status"></p>
+                <div class="d-flex gap-2">
+                    <button id="hint" class="btn btn-outline-primary">💡 Dica</button>
+                    <button id="next" class="btn btn-primary" disabled>Próximo desafio</button>
+                </div>
+            </section>
+            <section class="panel p-4 mb-4">
+                <h2>Sobre a Matemágica</h2>
+                <p>Uma plataforma educacional fictícia para praticar as quatro operações com atividades curtas, sem cronômetro e com feedback imediato. Projeto acadêmico desenvolvido com HTML5, CSS3, JavaScript e Bootstrap.</p>
+            </section>
+        </main>
+        <footer class="text-center py-4">
+            Matemágica • Aprender é uma aventura!
+        </footer>
+        <div class="modal fade" id="account" tabindex="-1" aria-labelledby="accountTitle">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" id="accountTitle">Minha conta</h2>
+                        <button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="accountStatus" role="status">Você pode jogar sem conta.</p>
+                        <form id="auth">
+                            <label class="form-label" for="email">E-mail do responsável ou de teste</label>
+                            <input id="email" type="email" class="form-control mb-2" required>
+                            <label class="form-label" for="password">Senha</label>
+                            <input id="password" type="password" minlength="8" class="form-control mb-2" required>
+                            <label for="nickname">Apelido (sem nome completo)</label>
+                            <input id="nickname" maxlength="24" class="form-control mb-2">
+                            <label for="avatar">Personagem</label>
+                            <select id="avatar" class="form-select mb-3">
+                                <option>🦊</option>
+                                <option>🐼</option>
+                                <option>🐸</option>
+                                <option>🐱</option>
+                            </select>
+                            <button class="btn btn-primary" type="submit">Entrar</button>
+                            <button id="signup" type="button" class="btn btn-outline-primary">Cadastrar</button>
+                        </form>
+                        <button id="logout" class="btn btn-outline-danger mt-3" hidden>Sair</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/config.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>

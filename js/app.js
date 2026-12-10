@@ -88,6 +88,17 @@ async function answer(n, btn) {
         btn.classList.remove('btn-outline-primary');
         btn.classList.add('btn-danger', 'answer-wrong');
         btn.disabled = true;
+
+        setTimeout(() => {
+            if (!btn.isConnected) {
+                return;
+            }
+
+            btn.classList.remove('btn-danger', 'answer-wrong');
+            btn.classList.add('btn-outline-primary');
+            btn.disabled = solved;
+        }, 4000);
+
         return;
     }
     solved = true;

@@ -92,3 +92,11 @@ button,a,input,select {
 #signup {
     font-weight: 600;
 }
+
+/* Verde vivo para destacar a resposta correta. */
+.answer-correct:disabled {
+    background-color: #39e75f;
+    border-color: #39e75f;
+    color: #12351b;
+    opacity: 1;
+}

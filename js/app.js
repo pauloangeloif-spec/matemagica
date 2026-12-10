@@ -16,6 +16,9 @@ const worlds = [
     }
 ];
 let world = 0, a, b, correct, solved = false, user = null;
+let advanceTimer;
+let questionId = 0;
+let saveQueue = Promise.resolve();
 let progress = {
     xp: 0, wins: 0
 };
@@ -35,6 +38,8 @@ function rand(n) {
     return 1 + Math.floor(Math.random() * n);
 }
 function question() {
+    clearTimeout(advanceTimer);
+    questionId++;
     const level = Number($('level').value), max = [0, 5, 12, 30][level];
     a = rand(max);
     b = rand(max);
@@ -97,28 +102,42 @@ async function answer(n, btn) {
             btn.classList.remove('btn-danger', 'answer-wrong');
             btn.classList.add('btn-outline-primary');
             btn.disabled = solved;
-        }, 4000);
+        }, 3000);
 
         return;
     }
     solved = true;
-    btn.className = 'btn btn-success answer w-100';
+    btn.className = 'btn btn-success answer answer-correct w-100';
     $('answers').querySelectorAll('button').forEach(b => b.disabled = true);
     progress.xp += 10;
     progress.wins++;
     renderProgress();
     $('feedback').classList.remove('feedback-warning');
     $('feedback').textContent = '🎉 Muito bem! +10 pontos.';
+    const currentQuestion = questionId;
+    advanceTimer = setTimeout(() => {
+        if (questionId === currentQuestion) {
+            question();
+        }
+    }, 1500);
     if (user && db) {
-        const { error } = await db.from('progress').upsert({
-            user_id: user.id, xp: progress.xp, wins: progress.wins
+        const record = {
+            user_id: user.id,
+            xp: progress.xp,
+            wins: progress.wins
+        };
+        saveQueue = saveQueue.then(async () => {
+            const { error } = await db.from('progress').upsert(record);
+            if (error) {
+                $('accountStatus').textContent = 'Não foi possível salvar na nuvem.';
+            }
+        }).catch(() => {
+            $('accountStatus').textContent = 'Não foi possível salvar na nuvem.';
         });
-        if (error)
-            $('feedback').textContent += ' Não foi possível salvar na nuvem.';
     }
-    else
+    else {
         localStorage.setItem('mathGuest', JSON.stringify(progress));
-    $('next').disabled = false;
+    }
 }
 worlds.forEach((w, i) => {
     const col = document.createElement('div');
@@ -200,6 +219,7 @@ $('auth').onsubmit = e => {
 };
 $('signup').onclick = () => authenticate(true);
 $('logout').onclick = async () => {
+    await saveQueue;
     const { error } = await db.auth.signOut();
     if (!error)
         await loadUser(null);

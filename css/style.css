@@ -72,3 +72,23 @@ section {
 button,a,input,select {
     touch-action: manipulation;
 }
+
+/* Feedback visual das respostas incorretas. */
+.answer-wrong:disabled {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+    opacity: 1;
+}
+
+.feedback-warning {
+    color: #ffc107;
+    background-color: #382d13;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+}
+
+#signup {
+    font-weight: 600;
+}

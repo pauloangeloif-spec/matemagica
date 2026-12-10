@@ -57,6 +57,7 @@ function question() {
     $('question').textContent = `${a} ${worlds[world].symbol} ${b} = ?`;
     $('visual').textContent = world === 0 && level === 1 ? '🍎'.repeat(a) + ' + ' + '🍎'.repeat(b) : '';
     $('feedback').textContent = '';
+    $('feedback').classList.remove('feedback-warning');
     $('next').disabled = true;
     const options = new Set([correct]);
     while (options.size < 4)
@@ -83,6 +84,9 @@ async function answer(n, btn) {
         return;
     if (n !== correct) {
         $('feedback').textContent = 'Tente novamente! Você pode usar uma dica.';
+        $('feedback').classList.add('feedback-warning');
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-danger', 'answer-wrong');
         btn.disabled = true;
         return;
     }
@@ -92,6 +96,7 @@ async function answer(n, btn) {
     progress.xp += 10;
     progress.wins++;
     renderProgress();
+    $('feedback').classList.remove('feedback-warning');
     $('feedback').textContent = '🎉 Muito bem! +10 pontos.';
     if (user && db) {
         const { error } = await db.from('progress').upsert({
@@ -123,6 +128,7 @@ worlds.forEach((w, i) => {
 $('next').onclick = question;
 $('level').onchange = question;
 $('hint').onclick = () => {
+    $('feedback').classList.remove('feedback-warning');
     $('feedback').textContent = [`Comece em ${a} e conte mais ${b}.`, `Comece em ${a} e retire ${b}.`, `Some ${a} um total de ${b} vezes.`, `Qual número multiplicado por ${b} resulta em ${a}?`][world];
 };
 function theme(t) {
